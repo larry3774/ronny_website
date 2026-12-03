@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Menu & Order | Ronny's</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span>Ronny</span><small>CAKES &amp; PASTRIES</small></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="navigation" id="navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="service.html">Our Services</a><a href="menu.html">Menu / Order</a><a href="contact.html">Contact Us</a></nav><a class="header-order" href="#order-form">Order Now 🛒</a></header>
+<main>
+  <section class="page-heading"><p class="eyebrow">Your favourites</p><h1>Place Your Order</h1><p>Fill in the form and send your order request to Ronny's.</p></section>
+  <section class="section order-layout">
+    <form class="form-card" id="order-form">
+      <h2>Order details</h2>
+      <label for="orderName">Full name *</label><input id="orderName" name="name" required autocomplete="name">
+      <label for="orderPhone">Phone number *</label><input id="orderPhone" name="phone" type="tel" required autocomplete="tel">
+      <label for="orderEmail">Email (optional)</label><input id="orderEmail" name="email" type="email" autocomplete="email">
+      <label for="orderProduct">Choose a product *</label><select id="orderProduct" name="product" required><option value="">Select a product</option><option>Custom cake</option><option>Chocolate cake</option><option>Cupcakes</option><option>Pastries / small chops</option><option>Yoghurt</option><option>Parfait</option><option>Tigernut drink</option></select>
+      <label for="orderQuantity">Quantity *</label><input id="orderQuantity" name="quantity" type="number" min="1" value="1" required>
+      <label for="orderSize">Size / flavour (if applicable)</label><input id="orderSize" name="size" placeholder="e.g. 8-inch vanilla cake">
+      <label for="orderAddress">Delivery address *</label><textarea id="orderAddress" name="address" rows="3" required></textarea>
+      <label for="orderDate">Preferred delivery date *</label><input id="orderDate" name="date" type="date" required>
+      <label for="orderRequests">Special requests (optional)</label><textarea id="orderRequests" name="requests" rows="3" placeholder="Colours, inscription, toppings..."></textarea>
+      <button class="button button-primary full-width" type="submit" id="orderSubmit">Send Order</button>
+      <p class="form-note" id="orderStatus=" role="status" aria-live="polite">Your order will open be saved and send to WhatsApp.</p>
+    </form>
+    <div class="order-aside"><img src="images/item3.jpeg" alt="Ronny's celebration cake"><h2>Made for your moment</h2><p>For custom designs or event orders, include as much detail as possible in your request.</p><a class="text-link" href="contact.html">Have a question? Contact us →</a></div>
+  </section>
+</main>
+<footer class="site-footer"><div><a class="brand footer-brand" href="index.html"><span>Ronny</span><small>CAKES &amp; PASTRIES</small></a><p>We look forward to serving you.</p></div><div class="footer-links"><a href="about.html">About</a><a href="service.html">Services</a><a href="contact.html">Contact</a></div><p class="copyright">© <span id="year"></span> Ronny's Cakes and Pastries.</p></footer>
+</body></html>
+
+
