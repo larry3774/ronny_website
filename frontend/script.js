@@ -1,81 +1,128 @@
-const BUSINESS_WHATSAPP = "2348109866480"; // international format, digits only; e.g. 2348012345678
-const BUSINESS_EMAIL = "ronkealadejare011.com";
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
-if (menuToggle && navigation) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-}
+//menu.html
+document.addEventListener("DOMContentLoaded", () => {
 
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
+  const orderForm = document.getElementById("order-form");
+  const orderStatus = document.getElementById("orderStatus");
+  const orderDate = document.getElementById("orderDate");
 
-const orderForm = document.getElementById("order-form");
-if (orderForm) {
-  const deliveryDate = document.getElementById("orderDate");
-  if (deliveryDate) {
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-      .toISOString().split("T")[0];
-    deliveryDate.min = localToday;
-  }
+  if (!orderForm) return;
+
+  // Prevent customers from selecting a past delivery date
+  const today = new Date();
+  const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  orderDate.min = localToday;
 
   orderForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!orderForm.reportValidity()) return;
 
-    if (BUSINESS_WHATSAPP === "2348000000000") {
-      alert("Please update BUSINESS_WHATSAPP in script.js with Ronny's real WhatsApp number before using the order form.");
+    event.preventDefault();
+
+    // Check that all required fields are completed
+    if (!orderForm.checkValidity()) {
+      orderForm.reportValidity();
       return;
     }
 
-    const data = new FormData(orderForm);
-    const message = [
-      "Hello Ronny's Cakes and Pastries, I would like to place an order.",
-      `Name: ${data.get("name")}`,
-      `Phone: ${data.get("phone")}`,
-      `Email: ${data.get("email") || "Not provided"}`,
-      `Product: ${data.get("product")}`,
-      `Quantity: ${data.get("quantity")}`,
-      `Size/flavour: ${data.get("size") || "Not specified"}`,
-      `Delivery address: ${data.get("address")}`,
-      `Preferred delivery date: ${data.get("date")}`,
-      `Special requests: ${data.get("requests") || "None"}`
-    ].join("\n");
+    // Collect customer information
+    const name = document.getElementById("orderName").value.trim();
+    const phone = document.getElementById("orderPhone").value.trim();
+    const email = document.getElementById("orderEmail").value.trim();
+    const product = document.getElementById("orderProduct").value;
+    const quantity = document.getElementById("orderQuantity").value;
+    const size = document.getElementById("orderSize").value.trim();
+    const address = document.getElementById("orderAddress").value.trim();
+    const date = document.getElementById("orderDate").value;
+    const requests = document.getElementById("orderRequests").value.trim();
 
-    window.open(`https://wa.me/${2348109866480}?text=${encodeURIComponent("Hello, This is Ronny, what would you like me to do for you")}`, "_blank", "noopener");
+    // Format the order message
+    const message = `
+NEW ORDER - RONNY'S CAKE AND PASTRIES
+
+CUSTOMER DETAILS
+Full Name: ${name}
+Phone Number: ${phone}
+Email: ${email || "Not provided"}
+
+ORDER DETAILS
+Product: ${product}
+Quantity: ${quantity}
+Size / Flavour: ${size || "Not specified"}
+
+DELIVERY DETAILS
+Delivery Address: ${address}
+Preferred Delivery Date: ${date}
+
+SPECIAL REQUESTS
+${requests || "None"}
+
+Thank you for choosing Ronny's Cake and Pastries!
+    `.trim();
+
+    // Ronny's WhatsApp number
+    const whatsappNumber = "2348109866480";
+
+    // Create WhatsApp link
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    // Update status
+    orderStatus.textContent = "Opening WhatsApp with your order details...";
+
+    // Open WhatsApp
+    window.location.href = whatsappURL;
+
   });
-}
 
-// Contact form: opens the visitor's email app; no backend is needed for this basic version.
+});
+
+//contact.html
 const contactForm = document.getElementById("contact-form");
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!contactForm.reportValidity()) return;
+const myP = document.getElementById("myP");
 
-    if (BUSINESS_EMAIL === "yourbusiness@example.com") {
-      alert("Please update BUSINESS_EMAIL in script.js with Ronny's real business email before using the contact form.");
-      return;
-    }
+contactForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    const data = new FormData(contactForm);
-    const subject = `Website enquiry from ${data.get("name")}`;
-    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\nMessage:\n${data.get("message")}`;
-    window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-}
+  const name = document.getElementById("contactName").value.trim();
+  const email = document.getElementById("contactEmail").value.trim();
+  const message = document.getElementById("contactMessage").value.trim();
 
-// Contact details links (set the real details above first).
-const phoneLink = document.getElementById("phoneLink");
-if (phoneLink && BUSINESS_WHATSAPP !== "2348000000000") {
-  phoneLink.href = `https://wa.me/${BUSINESS_WHATSAPP}`;
-  phoneLink.textContent = `+${BUSINESS_WHATSAPP}`;
-}
-const emailLink = document.getElementById("emailLink");
-if (emailLink && BUSINESS_EMAIL !== "yourbusiness@example.com") {
-  emailLink.href = `mailto:${BUSINESS_EMAIL}`;
-  emailLink.textContent = BUSINESS_EMAIL;
-}
+  if (!name || !email || !message) {
+    myP.textContent = "Please fill in all required fields.";
+    return;
+  }
+
+  const whatsappNumber = "2348109866480";
+
+  const recipient = "ronkealadejare011@gmail.com";
+
+  const whatsappMessage = encodeURIComponent(
+    `Hello Ronny, you have received a new message from your website.\n\nCustomer Name: ${name}\nCustomer Email: ${email}\n\nMessage: ${message}`
+  );
+
+  const whatsappLink =
+    `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+  const subject = encodeURIComponent("New Customer Message - Ronny's Website");
+
+  const emailBody = encodeURIComponent(
+    `Hello Ronny,\n\nYou have received a new message from your website.\n\nCustomer Name: ${name}\nCustomer Email: ${email}\n\nMessage:\n${message}`
+  );
+
+  const emailLink =
+    `mailto:${recipient}?subject=${subject}&body=${emailBody}`;
+
+  myP.innerHTML = `
+    <a href="${whatsappLink}" target="_blank" rel="noopener">
+      Send via WhatsApp
+    </a>
+    <br><br>
+    <a href="${emailLink}">
+      Send via Email
+    </a>
+  `;
+
+});
