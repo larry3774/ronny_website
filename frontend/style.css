@@ -15,8 +15,9 @@ a{color:inherit;text-decoration:none}
 .navigation a:hover{opacity:.7}
 .header-order{padding:10px 17px;background:white;color:#37415a;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .menu-toggle{display:none;border:1px solid #ffffff80;background:transparent;color:white;border-radius:8px;padding:7px 11px;font-size:20px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,6vw,90px);padding:clamp(55px,8vw,110px) clamp(22px,7vw,110px);background-image: url(images/cake013.jpeg); background-repeat:no-repeat;  min-height:440px}
+.hero {display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; padding: 70px clamp(22px, 7vw, 110px); background: #ffffff; min-height: 480px;}
 .eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 12px}
+.hero-copy {min-width: 0;}
 .hero h1,.page-heading h1{font-family:'Playfair Display',Georgia,serif;line-height:1.12;margin:0 0 20px;font-size:clamp(36px,5vw,64px);letter-spacing:-1px}
 .hero h1 span{color:var(--blue)}
 .hero-subtitle{font-weight:700;color:#4e5b71;font-size:clamp(14px,1.6vw,18px)}
@@ -27,10 +28,9 @@ a{color:inherit;text-decoration:none}
 .button-primary{background:var(--blue);color:white}
 .button-outline{border:1px solid #b9c8df;color:var(--blue-dark);background:white}
 .button-light{background:white;color:var(--blue-dark)}
-.hero-image-wrap{display:flex;justify-content:center;align-items:center;min-height:280px}
-.hero-image{width:min(100%,440px);height:320px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(29,55,92,.13))}
+.hero-image-wrap {display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0;}
+.hero-image {width: 100%; max-width: 440px; height: 360px; object-fit: contain;}
 .category-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:#e7f2ff;padding:28px clamp(20px,5vw,76px)}
-
 .category-card{display:flex;align-items:center;gap:14px;min-width:0;padding:13px;background:#ffffffb8;border:1px solid #fff;border-radius:14px;transition:transform .2s,box-shadow .2s}
 .category-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .category-card img{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border-radius:50%;background:white}
