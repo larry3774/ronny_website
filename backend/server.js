@@ -5,6 +5,7 @@ require("dotenv").config({
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const nodemailer = require("nodemailer");
 const path = require("path");
 
 const app = express();
@@ -55,7 +56,6 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Create Order
 app.post("/api/orders", async (req, res) => {
   try {
     const { name, phone, service, message } = req.body;
@@ -104,6 +104,101 @@ app.get("/api/orders", async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Could not retrieve orders."
+    });
+  }
+});
+
+const messageSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 80
+    },
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      maxlength: 254
+    },
+    message: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 3000
+    }
+  },
+  { timestamps: true }
+);
+
+const Message = mongoose.model("Message", messageSchema);
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASSWORD
+  }
+});
+
+app.post("/api/messages", async (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+
+    if (
+      ![name, email, message].every(
+        (value) => typeof value === "string" && value.trim()
+      )
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please complete all contact fields."
+      });
+    }
+
+    await Message.create({
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim()
+    });
+
+    try {
+      await transporter.sendMail({
+        from: process.env.GMAIL_USER,
+        to: process.env.CONTACT_RECEIVER,
+        replyTo: email.trim(),
+        subject: "New message from Ronny's website",
+        text: `Name: ${name}
+Email: ${email}
+
+Message:
+${message}`
+      });
+
+      return res.status(201).json({
+        success: true,
+        emailSent: true,
+        message: "Your message has been sent successfully."
+      });
+
+    } catch (emailError) {
+      console.error("Email sending error:", emailError.message);
+
+      return res.status(201).json({
+        success: true,
+        emailSent: false,
+        message: "Your message was saved, but the email could not be sent."
+      });
+    }
+
+  } catch (error) {
+    console.error("Contact message error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not save your message."
     });
   }
 });

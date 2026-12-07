@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!orderForm) return;
 
-  // Prevent customers from selecting a past delivery date
   const today = new Date();
   const localToday = [
     today.getFullYear(),
@@ -33,13 +32,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     event.preventDefault();
 
-    // Check that all required fields are completed
     if (!orderForm.checkValidity()) {
       orderForm.reportValidity();
       return;
     }
 
-    // Collect customer information
     const name = document.getElementById("orderName").value.trim();
     const phone = document.getElementById("orderPhone").value.trim();
     const email = document.getElementById("orderEmail").value.trim();
@@ -50,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const date = document.getElementById("orderDate").value;
     const requests = document.getElementById("orderRequests").value.trim();
 
-    // Format the order message
     const message = `
 NEW ORDER - RONNY'S CAKE AND PASTRIES
 
@@ -74,10 +70,8 @@ ${requests || "None"}
 Thank you for choosing Ronny's Cake and Pastries!
     `.trim();
 
-    // Ronny's WhatsApp number
     const whatsappNumber = "2348109866480";
 
-    // Create WhatsApp link
     const whatsappURL =
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
@@ -101,7 +95,7 @@ contactForm.addEventListener("submit", function (event) {
   const name = document.getElementById("contactName").value.trim();
   const email = document.getElementById("contactEmail").value.trim();
   const message = document.getElementById("contactMessage").value.trim();
-
+  
   if (!name || !email || !message) {
     myP.textContent = "Please fill in all required fields.";
     return;
