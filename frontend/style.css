@@ -6,7 +6,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.65}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.site-header{min-height:82px;background:linear-gradient(105deg,#71acf8,#4f9bf8);color:white;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px clamp(20px,5vw,76px);position:sticky;top:0;z-index:10;box-shadow:0 5px 22px rgba(18,61,123,.18)}
+.site-header{min-height:82px;background:linear-gradient(110deg,#4f91e7,#458ce2);color:white;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px clamp(20px,5vw,76px);position:sticky;top:0;z-index:10;box-shadow:0 5px 22px rgba(18,61,123,.18)}
 .brand{display:flex;flex-direction:column;line-height:1.05;min-width:max-content}
 .brand span{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:.2px}
 .brand small{font-size:9px;letter-spacing:1.2px;margin-top:5px}
@@ -17,9 +17,10 @@ a{color:inherit;text-decoration:none}
 .menu-toggle{display:none;border:1px solid #ffffff80;background:transparent;color:white;border-radius:8px;padding:7px 11px;font-size:20px}
 .hero {display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; padding: 70px clamp(22px, 7vw, 110px); background: #ffffff; min-height: 480px;}
 .eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 12px}
+
 .hero {display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 45px; padding: 55px clamp(22px, 6vw, 90px); background: linear-gradient(120deg, #FFFAF4, #EAF1F5); min-height: 540px; overflow: hidden;}
 .hero-copy {max-width: 550px;}
-.hero-image {width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; border-radius: 20px; mix-blend-mode: multipy; background:linear-gradient(#a1c3fd,#c8d6f1);}
+.hero-image {width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; border-radius: 20px; mix-blend-mode: multipy;background:linear-gradient(#a1c3fd,#c8d6f1);}
 .button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:13px 20px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .button:hover{transform:translateY(-2px);box-shadow:0 9px 20px #174f9b20}
 .button-primary{background:var(--blue);color:white}
