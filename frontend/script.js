@@ -75,10 +75,8 @@ Thank you for choosing Ronny's Cake and Pastries!
     const whatsappURL =
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    // Update status
     orderStatus.textContent = "Opening WhatsApp with your order details...";
 
-    // Open WhatsApp
     window.location.href = whatsappURL;
 
   });
